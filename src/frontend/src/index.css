@@ -10,6 +10,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Parisienne";
+  src: url("/assets/fonts/Parisienne.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --radius: 0.5rem;
@@ -89,6 +97,27 @@
     oklch(0.6 0.24 340),
     oklch(0.55 0.22 290)
   );
+}
+
+.avatar-story-ring {
+  padding: 2px;
+  background: linear-gradient(
+    135deg,
+    oklch(0.75 0.22 55),
+    oklch(0.65 0.28 15),
+    oklch(0.58 0.26 340),
+    oklch(0.52 0.24 290)
+  );
+  border-radius: 9999px;
+}
+
+.avatar-story-ring-inner {
+  padding: 2px;
+  background: oklch(var(--background));
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .scrollbar-hide {

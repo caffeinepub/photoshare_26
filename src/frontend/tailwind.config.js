@@ -17,6 +17,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ["Figtree", "sans-serif"],
+        script: ["Parisienne", "cursive"],
       },
       colors: {
         border: "oklch(var(--border))",

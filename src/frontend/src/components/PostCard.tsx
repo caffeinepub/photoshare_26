@@ -5,6 +5,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
+  Bookmark,
   Heart,
   MessageCircle,
   MoreHorizontal,
@@ -92,16 +93,21 @@ export function PostCard({ post, onOpenComments, index }: PostCardProps) {
       className="border-b border-border"
     >
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3">
-        <div className="flex items-center gap-3">
-          <div
-            className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-semibold flex-shrink-0"
-            style={{ backgroundColor: hashColor(post.username) }}
-          >
-            {getInitials(post.username)}
+      <div className="flex items-center justify-between px-3 py-2">
+        <div className="flex items-center gap-2.5">
+          {/* Avatar with Instagram gradient ring */}
+          <div className="avatar-story-ring flex-shrink-0">
+            <div className="avatar-story-ring-inner">
+              <div
+                className="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-semibold"
+                style={{ backgroundColor: hashColor(post.username) }}
+              >
+                {getInitials(post.username)}
+              </div>
+            </div>
           </div>
           <div>
-            <p className="text-sm font-semibold text-foreground">
+            <p className="text-sm font-semibold text-foreground leading-tight">
               {post.username}
             </p>
             <p className="text-xs text-muted-foreground">
@@ -138,7 +144,7 @@ export function PostCard({ post, onOpenComments, index }: PostCardProps) {
         )}
       </div>
 
-      {/* Image */}
+      {/* Image — edge-to-edge */}
       <div
         className="relative bg-muted aspect-square cursor-pointer select-none"
         onDoubleClick={handleDoubleTap}
@@ -172,9 +178,10 @@ export function PostCard({ post, onOpenComments, index }: PostCardProps) {
       </div>
 
       {/* Actions */}
-      <div className="px-4 pt-3 pb-1">
+      <div className="px-3 pt-2.5 pb-1">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-4">
+            {/* Like */}
             <button
               type="button"
               data-ocid={`feed.item.${ocidIndex}.toggle`}
@@ -211,6 +218,7 @@ export function PostCard({ post, onOpenComments, index }: PostCardProps) {
                 <Heart className="w-6 h-6 text-foreground" />
               )}
             </button>
+            {/* Comment */}
             <button
               type="button"
               data-ocid={`feed.item.${ocidIndex}.button`}
@@ -220,6 +228,7 @@ export function PostCard({ post, onOpenComments, index }: PostCardProps) {
             >
               <MessageCircle className="w-6 h-6" />
             </button>
+            {/* Share */}
             <button
               type="button"
               aria-label="Share"
@@ -228,6 +237,10 @@ export function PostCard({ post, onOpenComments, index }: PostCardProps) {
               <Send className="w-6 h-6" />
             </button>
           </div>
+          {/* Bookmark */}
+          <button type="button" aria-label="Save" className="text-foreground">
+            <Bookmark className="w-6 h-6" />
+          </button>
         </div>
 
         {/* Likes count */}
